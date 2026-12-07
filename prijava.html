@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AxioTrade — prijava</title>
+<meta name="theme-color" content="#06080d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#06080d;color:#f1f4f9;font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:#93c5fd;text-decoration:none}
+a:hover{color:#bfdbfe}
+@keyframes ax-up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes ax-float{0%,100%{transform:translate(-50%,0) scale(1)}50%{transform:translate(-50%,24px) scale(1.08)}}
+@keyframes ax-pulse{0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}}
+@keyframes ax-draw{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}
+@keyframes ax-shine{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+.ax-in{opacity:0;animation:ax-up .8s cubic-bezier(.2,.7,.2,1) forwards}
+.ax-d1{animation-delay:.1s}.ax-d2{animation-delay:.25s}
+.ax-orb{animation:ax-float 9s ease-in-out infinite}
+.ax-live{animation:ax-pulse 2s infinite}
+.ax-draw{stroke-dasharray:900;animation:ax-draw 2.6s .4s ease-out both}
+.ax-shine{background:linear-gradient(90deg,#eff6ff,#93c5fd,#3b82f6,#93c5fd,#eff6ff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ax-shine 6s linear infinite}
+.ax-field{width:100%;height:50px;padding:0 16px;background:#0a0d12;border:1px solid #262e39;border-radius:12px;color:#f1f4f9;font:inherit;font-size:15px;outline:none;transition:border-color .2s,box-shadow .2s}
+.ax-field::placeholder{color:#6b7588}
+.ax-field:focus{border-color:#3b82f6;box-shadow:0 0 0 4px rgba(59,130,246,.18)}
+.ax-btn{transition:transform .25s,filter .25s,box-shadow .25s}
+.ax-btn:hover{transform:translateY(-2px);filter:brightness(1.1);box-shadow:0 22px 46px -14px rgba(37,99,235,.85)}
+.ax-tab{transition:background .2s,color .2s}
+@media (max-width: 900px){.ax-side{display:none !important}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}.ax-in{opacity:1}}
+</style>
+<style>[hidden]{display:none !important}</style>
+</head>
+<body>
+<div style="min-height:100vh;background:#06080d;display:flex;flex-direction:column;position:relative;overflow:hidden;font-family:Manrope,system-ui,sans-serif;color:#f1f4f9;background-image:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);background-size:64px 64px">
+  <div class="ax-orb" aria-hidden="true" style="position:absolute;left:50%;top:-260px;width:900px;height:620px;border-radius:50%;background:radial-gradient(closest-side,rgba(37,99,235,0.32),rgba(37,99,235,0));pointer-events:none"></div>
+
+  <!-- Gornja traka -->
+  <header style="position:relative;max-width:1240px;width:100%;margin:0 auto;padding:20px 20px 0;display:flex;align-items:center;justify-content:space-between;gap:16px">
+    <a href="index.html" aria-label="AxioTrade početna" style="display:flex;align-items:center;gap:8px;color:#f1f4f9">
+      <span style="font-family:Syne,sans-serif;font-weight:800;font-size:23px;color:#3b82f6;letter-spacing:-0.05em">AX</span>
+      <span style="font-family:Syne,sans-serif;font-weight:800;font-size:18px;letter-spacing:0.01em">AXIO<span style="font-weight:600;color:#d2dae6">TRADE</span></span>
+    </a>
+    <a href="index.html" style="padding:11px 16px;border:1px solid #262e39;border-radius:12px;font-size:14px;font-weight:700;color:#d2dae6;background:#0d1016">← Nazad na sajt</a>
+  </header>
+
+  <!-- Sadržaj -->
+  <main style="position:relative;flex:1;max-width:1240px;width:100%;margin:0 auto;padding:clamp(28px,5vw,64px) 20px;display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,72px);align-items:center;justify-content:center">
+
+    <!-- Forma -->
+    <div class="ax-in ax-d1" style="flex:1 1 400px;max-width:460px;min-width:0;background:rgba(13,16,22,0.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #232b38;border-radius:24px;padding:clamp(22px,4vw,36px);display:flex;flex-direction:column;gap:22px;box-shadow:0 40px 100px -40px rgba(0,0,0,0.9)">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#6ba6ff;font-weight:700;letter-spacing:0.14em"><span data-t="kicker"></span></span>
+        <h1 style="margin:0;font-family:Syne,sans-serif;font-weight:800;font-size:clamp(30px,6vw,38px);line-height:1.05;letter-spacing:-0.04em"><span data-t="title"></span></h1>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:#9da6b3"><span data-t="subtitle"></span></p>
+      </div>
+
+      <div role="tablist" aria-label="Prijava ili registracija" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;background:#0a0d12;border:1px solid #1f2631;border-radius:13px">
+        <button role="tab" class="ax-tab" data-on-click="toLogin" data-b-aria-selected="[[isLogin]]" data-b-style="height:44px;border:0;border-radius:10px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;background:[[tabLoginBg]];color:[[tabLoginFg]]">Prijava</button>
+        <button role="tab" class="ax-tab" data-on-click="toRegister" data-b-aria-selected="[[isRegister]]" data-b-style="height:44px;border:0;border-radius:10px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;background:[[tabRegBg]];color:[[tabRegFg]]">Registracija</button>
+      </div>
+
+      <div data-if="done" style="display:contents">
+        <div role="status" style="display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:#0f1d33;border:1px solid #2a4a7a;border-radius:13px;font-size:14px;line-height:1.5;color:#dbeafe">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6ba6ff" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg>
+          <span><span data-t="doneText"></span></span>
+        </div>
+      </div>
+
+      <form style="display:flex;flex-direction:column;gap:16px" data-on-submit="submit">
+        <div data-if="isRegister" style="display:contents">
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <label for="ax-name" style="font-size:13.5px;font-weight:700;color:#d2dae6">Ime i prezime</label>
+            <input id="ax-name" name="name" class="ax-field" type="text" autocomplete="name" placeholder="Marko Jovanović" required>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          <label for="ax-email" style="font-size:13.5px;font-weight:700;color:#d2dae6">Email adresa</label>
+          <input id="ax-email" name="email" class="ax-field" type="email" autocomplete="email" placeholder="ime@primer.com" required>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px">
+            <label for="ax-pass" style="font-size:13.5px;font-weight:700;color:#d2dae6">Lozinka</label>
+            <div data-if="isLogin" style="display:contents"><a href="#" style="font-size:13px;font-weight:700" data-on-click="forgot">Zaboravljena lozinka?</a></div>
+          </div>
+          <div style="position:relative">
+            <input id="ax-pass" name="password" class="ax-field" minlength="8" required style="padding-right:56px" data-b-type="[[pwType]]" data-b-autocomplete="[[pwAuto]]" data-b-placeholder="[[pwPlaceholder]]">
+            <button type="button" style="position:absolute;right:4px;top:3px;width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:#9da6b3;cursor:pointer;display:flex;align-items:center;justify-content:center" data-on-click="togglePw" data-b-aria-label="[[pwLabel]]" data-b-aria-pressed="[[showPw]]">
+              <div data-if="pwHidden" style="display:contents"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></div>
+              <div data-if="showPw" style="display:contents"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"></path><path d="M10.6 5.1A10.6 10.6 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A16.8 16.8 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg></div>
+            </button>
+          </div>
+          <div data-if="isRegister" style="display:contents"><span style="font-size:12.5px;color:#8992a0">Najmanje 8 karaktera.</span></div>
+        </div>
+
+        <div data-if="isLogin" style="display:contents">
+          <label style="display:flex;align-items:center;gap:10px;font-size:14px;color:#b1b9c6;cursor:pointer;min-height:24px">
+            <input type="checkbox" name="remember" style="width:18px;height:18px;accent-color:#3b82f6;margin:0">Zapamti me na ovom uređaju
+          </label>
+        </div>
+        <div data-if="isRegister" style="display:contents">
+          <label style="display:flex;align-items:flex-start;gap:10px;font-size:13.5px;line-height:1.5;color:#b1b9c6;cursor:pointer">
+            <input type="checkbox" name="terms" required style="width:18px;height:18px;accent-color:#3b82f6;margin:2px 0 0;flex:none"><span>Prihvatam <a href="#">Uslove korišćenja</a> i <a href="#">Politiku privatnosti</a> i razumem <a href="#">Izjavu o riziku</a>.</span>
+          </label>
+        </div>
+
+        <button type="submit" class="ax-btn" style="height:52px;border:0;border-radius:13px;font:inherit;font-size:16px;font-weight:800;color:#ffffff;cursor:pointer;background:linear-gradient(135deg,#3b82f6,#1d4ed8);box-shadow:0 18px 40px -14px rgba(37,99,235,0.7)"><span data-t="cta"></span></button>
+      </form>
+
+      <p style="margin:0;text-align:center;font-size:14px;color:#9da6b3"><span data-t="switchText"></span> <a href="#" style="font-weight:800" data-on-click="switchMode"><span data-t="switchLink"></span></a></p>
+    </div>
+
+    <!-- Bočni panel -->
+    <aside class="ax-side ax-in ax-d2" style="flex:1 1 440px;max-width:560px;min-width:0;display:flex;flex-direction:column;gap:26px">
+      <h2 style="margin:0;font-family:Syne,sans-serif;font-weight:800;font-size:clamp(38px,4.4vw,60px);line-height:0.98;letter-spacing:-0.05em">Tvoja prednost<br>te čeka. <span class="ax-shine">Nastavi.</span></h2>
+      <p style="margin:0;font-size:16.5px;line-height:1.6;color:#9da6b3;max-width:460px">Akademija, sesije uživo, AI skener, dnevnik i AX kouč — sve na jednom nalogu, bez mesečne pretplate.</p>
+      <div style="background:#0c0f15;border:1px solid #232b38;border-radius:20px;overflow:hidden">
+        <div style="display:flex;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid #1a202a;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;font-weight:700"><span style="color:#b1b9c6">TVOJA TABLA</span><span style="display:flex;align-items:center;gap:8px"><span class="ax-live" style="width:7px;height:7px;border-radius:50%;background:#34d399"></span>TRŽIŠTA OTVORENA</span></div>
+        <div style="padding:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+          <div style="background:#10141b;border:1px solid #1f2631;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px"><span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:0.1em;color:#8992a0">AX SKOR</span><span style="font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:700;color:#93c5fd;line-height:1">82</span></div>
+          <div style="background:#10141b;border:1px solid #1f2631;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px"><span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:0.1em;color:#8992a0">POŠTOVANJE PLANA</span><span style="font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:700;line-height:1">84%</span></div>
+          <div style="grid-column:1 / -1;background:#10141b;border:1px solid #1f2631;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:0.1em;color:#8992a0"><span>KUMULATIVNI PROFIT</span><span style="color:#34d399">+$12,480</span></div>
+            <svg viewBox="0 0 400 90" preserveAspectRatio="none" style="width:100%;height:90px;display:block" aria-hidden="true"><defs><linearGradient id="axg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82f6" stop-opacity="0.35"></stop><stop offset="1" stop-color="#3b82f6" stop-opacity="0"></stop></linearGradient></defs><path d="M0,80 L30,74 L60,77 L90,64 L120,66 L150,52 L180,55 L210,42 L240,45 L270,32 L300,34 L330,22 L360,20 L400,8 L400,90 L0,90 Z" fill="url(#axg)"></path><path class="ax-draw" d="M0,80 L30,74 L60,77 L90,64 L120,66 L150,52 L180,55 L210,42 L240,45 L270,32 L300,34 L330,22 L360,20 L400,8" fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></path></svg>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px 22px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:0.1em;color:#8992a0"><span>BEZ PRETPLATE</span><span aria-hidden="true">·</span><span>16 JEZIKA</span><span aria-hidden="true">·</span><span>OTKAŽI BILO KAD</span></div>
+    </aside>
+  </main>
+
+  <footer style="position:relative;max-width:1240px;width:100%;margin:0 auto;padding:0 20px 24px;font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.6;color:#6b7588;text-align:center">Trgovanje nosi značajan rizik i gubici mogu premašiti uloženi iznos. © 2026 AxioTrade.</footer>
+</div>
+
+<script>
+(function(){
+class DCLogic{constructor(p){this.props=p||{};this.state={}}setState(u){Object.assign(this.state,u);render()}}
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mode: 'login', showPw: false, done: '' };
+  }
+  renderVals() {
+    const s = this.state || {};
+    const login = s.mode !== 'register';
+    const on = '#1d4ed8', off = 'transparent';
+    return {
+      isLogin: login,
+      isRegister: !login,
+      kicker: login ? 'DOBRODOŠAO NAZAD' : 'NOVI NALOG',
+      title: login ? 'Prijavi se na AxioTrade' : 'Napravi besplatan nalog',
+      subtitle: login ? 'Nastavi tamo gde si stao — tvoja tabla, dnevnik i sesije te čekaju.' : 'Za dva minuta dobijaš pristup celoj platformi. Bez kartice i bez pretplate.',
+      cta: login ? 'Prijavi se' : 'Napravi nalog',
+      switchText: login ? 'Nemaš nalog?' : 'Već imaš nalog?',
+      switchLink: login ? 'Registruj se besplatno' : 'Prijavi se',
+      tabLoginBg: login ? on : off, tabLoginFg: login ? '#ffffff' : '#9da6b3',
+      tabRegBg: login ? off : on, tabRegFg: login ? '#9da6b3' : '#ffffff',
+      showPw: !!s.showPw,
+      pwHidden: !s.showPw,
+      pwType: s.showPw ? 'text' : 'password',
+      pwLabel: s.showPw ? 'Sakrij lozinku' : 'Prikaži lozinku',
+      pwAuto: login ? 'current-password' : 'new-password',
+      pwPlaceholder: login ? 'Tvoja lozinka' : 'Najmanje 8 karaktera',
+      done: !!s.done,
+      doneText: s.done || '',
+      toLogin: () => this.setState({ mode: 'login', done: '' }),
+      toRegister: () => this.setState({ mode: 'register', done: '' }),
+      switchMode: (e) => { if (e) e.preventDefault(); this.setState({ mode: login ? 'register' : 'login', done: '' }); },
+      togglePw: () => this.setState({ showPw: !s.showPw }),
+      forgot: (e) => { if (e) e.preventDefault(); this.setState({ done: 'Link za novu lozinku stiže na tvoj email kada prijava bude povezana sa serverom.' }); },
+      submit: (e) => { if (e) e.preventDefault(); this.setState({ done: login ? 'Prijava još nije povezana sa serverom — ovo je prikaz dizajna.' : 'Registracija još nije povezana sa serverom — ovo je prikaz dizajna.' }); }
+    };
+  }
+}
+
+var c=new Component({}),v={};
+var tpl=function(s){return s.replace(/\[\[(\w+)\]\]/g,function(m,k){return v[k]==null?'':v[k]})};
+var bound=[].slice.call(document.querySelectorAll('*')).filter(function(el){return [].some.call(el.attributes,function(a){return a.name.indexOf('data-b-')===0})});
+function render(){
+  v=c.renderVals();
+  document.querySelectorAll('[data-if]').forEach(function(el){el.hidden=!v[el.getAttribute('data-if')]});
+  document.querySelectorAll('[data-t]').forEach(function(el){el.textContent=v[el.getAttribute('data-t')]});
+  bound.forEach(function(el){[].forEach.call(el.attributes,function(a){if(a.name.indexOf('data-b-')===0){var n=a.name.slice(7),val=tpl(a.value);if(n==='style')el.style.cssText=val;else el.setAttribute(n,val)}})});
+}
+['click','submit'].forEach(function(ev){document.addEventListener(ev,function(e){var el=e.target.closest('[data-on-'+ev+']');if(!el)return;var f=v[el.getAttribute('data-on-'+ev)];if(typeof f==='function')f(e)})});
+render();
+})();
+</script>
+</body>
+</html>

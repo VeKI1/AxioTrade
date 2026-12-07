@@ -2,9 +2,14 @@
 
 Landing stranica za AxioTrade — trading platformu sa akademijom, sesijama uživo, AI skenerom, dnevnikom trgovanja i AI koučem.
 
+## Stranice
+
+- `index.html` — početna stranica
+- `prijava.html` — prijava i registracija (prikaz dizajna; forma još nije povezana sa serverom)
+
 ## Pokretanje
 
-Sajt je jedan statički fajl bez build koraka. Otvori `index.html` u pregledaču, ili ga pokreni lokalno:
+Sajt je statički, bez build koraka. Otvori `index.html` u pregledaču, ili ga pokreni lokalno:
 
 ```bash
 npx serve .
